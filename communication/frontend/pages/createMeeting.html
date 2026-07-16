@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRUSTCall - Create Meeting</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">TRUSTCall</div>
+    </div>
+
+    <div class="container" style="padding-top:60px;">
+        
+        <div class="card" style="max-width:800px;margin:auto;">
+            
+            <h1 class="page-title">Create Secure Meeting</h1>
+
+            <label>Host Name</label>
+            <input type="text" id="hostName" placeholder="Enter Host Name">
+
+            <br><br>
+
+            <label>Meeting Description</label>
+            <textarea rows="5" placeholder="Enter Meeting Details"></textarea>
+
+            <br><br>
+
+            <button class="btn-primary" id="createMeetingBtn">
+                Generate Meeting Link
+            </button>
+
+            <br><br>
+
+            <div id="meetingLink"></div>
+
+        </div>
+
+    </div>
+
+    <script src="../js/room.js"></script>
+
+</body>
+</html>
