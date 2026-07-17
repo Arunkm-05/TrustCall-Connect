@@ -2,70 +2,129 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TRUSTCall Meeting Room</title>
 
-    <link rel="stylesheet" href="../css/style.css">
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>TRUSTCall | Meeting</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
 </head>
 
 <body>
 
-    <div class="navbar">
-        <div class="logo">TRUSTCall</div>
+<header class="meeting-topbar">
 
-        <div class="room-box">
-            Room: TC-123456
-        </div>
-    </div>
+    <div class="logo">
 
-    <div class="video-grid">
-
-        <!-- Local Video -->
-
-        <div class="video-card">
-
-            <video
-                id="localVideo"
-                autoplay
-                muted
-                playsinline>
-            </video>
-
-        </div>
-
-        <!-- Remote Video -->
-
-        <div class="video-card">
-
-            <video
-                id="remoteVideo"
-                autoplay
-                playsinline>
-            </video>
-
-        </div>
+        TRUSTCall
 
     </div>
 
-    <div class="controls">
+    <div class="meeting-info">
 
-        <button class="control-btn">🎤</button>
+        <span id="roomDisplay">
 
-        <button class="control-btn">📹</button>
+            Room : Loading...
 
-        <button class="control-btn">🖥️</button>
+        </span>
 
-        <button class="control-btn leave-btn">❌</button>
+        <span id="connectionStatus">
+
+            ● Connecting
+
+        </span>
 
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.8.1/socket.io.min.js"></script>
+</header>
 
-    <script src="../js/webrtc.js"></script>
+<main class="meeting-layout">
 
-    <script src="../js/socket.js"></script>
+    <!-- Remote Video -->
 
+    <section class="remote-section">
+
+        <div class="participant-name"
+             id="remoteName">
+
+            Waiting for participant...
+
+        </div>
+
+        <video
+            id="remoteVideo"
+            autoplay
+            playsinline>
+
+        </video>
+
+    </section>
+
+    <!-- Local Video -->
+
+    <section class="local-section">
+
+        <div
+            class="participant-name"
+            id="localName">
+
+            You
+
+        </div>
+
+        <video
+            id="localVideo"
+            autoplay
+            muted
+            playsinline>
+
+        </video>
+
+    </section>
+
+</main>
+
+<footer class="meeting-controls">
+
+    <button
+        id="muteBtn"
+        class="circle-btn">
+
+        🎤
+
+    </button>
+
+    <button
+        id="cameraBtn"
+        class="circle-btn">
+
+        📹
+
+    </button>
+
+    <button
+        id="leaveBtn"
+        class="leave-btn">
+
+        📞
+
+    </button>
+
+</footer>
+
+<script src="http://localhost:5000/socket.io/socket.io.js"></script>
+
+<script src="../js/socket.js"></script>
+
+<script src="../js/webrtc.js"></script>
+
+<script src="../js/room.js"></script>
+
+<script src="../js/ui.js"></script>
 
 </body>
 

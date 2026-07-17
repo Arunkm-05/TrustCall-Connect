@@ -1,46 +1,189 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TRUSTCall - Create Meeting</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TRUSTCall | Create Meeting</title>
+
     <link rel="stylesheet" href="../css/style.css">
+
 </head>
+
 <body>
 
-    <div class="navbar">
-        <div class="logo">TRUSTCall</div>
-    </div>
+    <!-- Navigation -->
 
-    <div class="container" style="padding-top:60px;">
-        
-        <div class="card" style="max-width:800px;margin:auto;">
-            
-            <h1 class="page-title">Create Secure Meeting</h1>
+    <header class="topbar">
 
-            <label>Host Name</label>
-            <input type="text" id="hostName" placeholder="Enter Host Name">
+        <div class="logo">
 
-            <br><br>
-
-            <label>Meeting Description</label>
-            <textarea rows="5" placeholder="Enter Meeting Details"></textarea>
-
-            <br><br>
-
-            <button class="btn-primary" id="createMeetingBtn">
-                Generate Meeting Link
-            </button>
-
-            <br><br>
-
-            <div id="meetingLink"></div>
+            TRUSTCall
 
         </div>
 
-    </div>
+    </header>
 
-    <script src="../js/room.js"></script>
+    <!-- Main Card -->
+
+    <main class="page-center">
+
+        <div class="card large-card">
+
+            <h1>Create Secure Meeting</h1>
+
+            <p class="subtitle">
+
+                Generate a secure communication room.
+
+            </p>
+
+            <!-- Host Name -->
+
+            <label>
+
+                Host Name
+
+            </label>
+
+            <input
+                id="hostName"
+                type="text"
+                placeholder="Enter your name"
+            >
+
+            <!-- Description -->
+
+            <label>
+
+                Meeting Description (Optional)
+
+            </label>
+
+            <textarea
+                id="meetingDescription"
+                rows="4"
+                placeholder="Project Discussion, Client Meeting..."
+            ></textarea>
+
+            <!-- Generate -->
+
+            <button id="generateBtn"
+                    class="primary-btn">
+
+                Generate Meeting
+
+            </button>
+
+            <!-- Output -->
+
+            <div
+                id="meetingSection"
+                class="meeting-section hidden">
+
+                <label>
+
+                    Meeting Code
+
+                </label>
+
+                <input
+                    id="meetingCode"
+                    readonly
+                >
+
+                <div class="button-row">
+
+                    <button
+                        id="copyBtn"
+                        class="secondary-btn">
+
+                        Copy Code
+
+                    </button>
+
+                    <button
+                        id="startBtn"
+                        class="primary-btn">
+
+                        Start Meeting
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+<script>
+
+const hostName =
+document.getElementById("hostName");
+
+const generateBtn =
+document.getElementById("generateBtn");
+
+const meetingSection =
+document.getElementById("meetingSection");
+
+const meetingCode =
+document.getElementById("meetingCode");
+
+const copyBtn =
+document.getElementById("copyBtn");
+
+const startBtn =
+document.getElementById("startBtn");
+
+generateBtn.onclick = () => {
+
+    if(hostName.value.trim()===""){
+
+        alert("Please enter your name.");
+
+        return;
+
+    }
+
+    const code =
+    "TC-" +
+    Math.random()
+    .toString(36)
+    .substring(2,8)
+    .toUpperCase();
+
+    meetingCode.value = code;
+
+    meetingSection.classList.remove("hidden");
+
+}
+
+copyBtn.onclick = async()=>{
+
+    await navigator.clipboard.writeText(
+        meetingCode.value
+    );
+
+    alert("Meeting code copied.");
+
+}
+
+startBtn.onclick=()=>{
+
+    window.location.href =
+    `meetingRoom.html?room=${meetingCode.value}&name=${encodeURIComponent(hostName.value)}`;
+
+}
+
+</script>
 
 </body>
+
 </html>

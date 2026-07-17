@@ -1,16 +1,24 @@
-console.log("WEBRTC FILE LOADED");
+// ======================================
+// TRUSTCall AI - WebRTC Manager
+// ======================================
 
-let localStream;
-let peerConnection;
+// Video Elements
+const localVideo = document.getElementById("localVideo");
+const remoteVideo = document.getElementById("remoteVideo");
 
-const ROOM_ID = "TC-123456";
+// Local Media Stream
+let localStream = null;
 
-const localVideo =
-document.getElementById("localVideo");
+// Remote Media Stream
+let remoteStream = null;
 
-const remoteVideo =
-document.getElementById("remoteVideo");
+// Peer Connection
+let peerConnection = null;
 
+// Current Connected Peer
+let remotePeerId = null;
+
+// STUN Server Configuration
 const configuration = {
     iceServers: [
         {
@@ -19,125 +27,187 @@ const configuration = {
     ]
 };
 
-async function startCamera() {
+// ======================================
+// Get Camera + Microphone
+// ======================================
 
-    console.log(
-        "startCamera called"
-    );
+async function initializeMedia() {
+
+    console.log("===== MEDIA DEBUG =====");
+    console.log("Secure Context:", window.isSecureContext);
+    console.log("navigator.mediaDevices:", navigator.mediaDevices);
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+
+        alert("getUserMedia is not supported on this page.");
+
+        console.error("navigator.mediaDevices is undefined");
+
+        return false;
+
+    }
 
     try {
 
-        if (!navigator.mediaDevices ||
-            !navigator.mediaDevices.getUserMedia) {
-
-            console.log(
-                "MediaDevices Not Supported"
-            );
-
-            return;
-        }
-
-        localStream =
-        await navigator.mediaDevices.getUserMedia({
+        localStream = await navigator.mediaDevices.getUserMedia({
             video: true,
             audio: true
         });
 
-        localVideo.srcObject =
-        localStream;
+        localVideo.srcObject = localStream;
 
-        await localVideo.play();
+        console.log("✅ Local media initialized.");
 
-        console.log(
-            "Camera Started"
+        return true;
+
+    } catch (error) {
+
+        console.error("Media Error:", error);
+
+        alert(
+            `${error.name}\n\n${error.message}`
         );
 
-    }
-
-    catch(error) {
-
-        console.error(
-            "CAMERA ERROR:",
-            error
-        );
+        return false;
 
     }
 
 }
 
-async function createPeerConnection() {
+// ======================================
+// Create Peer Connection
+// ======================================
 
+function createPeerConnection(targetId) {
 
     if (!localStream) {
 
-    console.log(
-        "No Local Stream Yet"
-    );
+        console.error("❌ Local stream is NULL");
 
-
-}
-    if(peerConnection){
         return;
+
     }
 
-    peerConnection =
-    new RTCPeerConnection(
-        configuration
-    );
-    console.log(
-    "Peer Connection Created"
-);
+    remotePeerId = targetId;
 
-    window.peerConnection =
-    peerConnection;
+    peerConnection = new RTCPeerConnection(configuration);
 
-    if(localStream){
-    localStream
-    .getTracks()
-    .forEach(track => {
+    // Add Local Tracks
+    localStream.getTracks().forEach(track => {
 
-        peerConnection.addTrack(
-            track,
-            localStream
-        );
+        peerConnection.addTrack(track, localStream);
 
     });
-}
 
-    peerConnection.ontrack =
-    (event) => {
+    // Remote Stream
+    remoteStream = new MediaStream();
 
-        console.log(
-            "Remote Stream Received"
-        );
+    remoteVideo.srcObject = remoteStream;
 
-        remoteVideo.srcObject =
-        event.streams[0];
+    // Receive Remote Tracks
+    peerConnection.ontrack = (event) => {
 
-        // remoteVideo.play();
+        event.streams[0].getTracks().forEach(track => {
+
+            remoteStream.addTrack(track);
+
+        });
+
     };
 
-    peerConnection.onicecandidate =
-    (event) => {
+    // ICE Candidates
+    peerConnection.onicecandidate = (event) => {
 
-        if(event.candidate){
+        if (event.candidate) {
 
-            socket.emit(
-                "ice-candidate",
-                {
-                    roomId: ROOM_ID,
-                    candidate:
-                    event.candidate
-                }
-            );
+            sendCandidate(remotePeerId, event.candidate);
 
         }
 
     };
 
+    // Connection State
+    peerConnection.onconnectionstatechange = () => {
+
+        console.log(
+            "Connection:",
+            peerConnection.connectionState
+        );
+
+        updateConnectionStatus(
+            peerConnection.connectionState
+        );
+
+    };
+
 }
 
-window.createPeerConnection =
-createPeerConnection;
-startCamera();
+// ======================================
+// Create Offer
+// ======================================
 
+async function createOffer(targetId) {
+
+    createPeerConnection(targetId);
+
+    if (!peerConnection) return;
+
+    const offer = await peerConnection.createOffer();
+
+    await peerConnection.setLocalDescription(offer);
+
+    sendOffer(targetId, offer);
+
+}
+
+// ======================================
+// Receive Offer
+// ======================================
+
+async function receiveOffer(sender, offer) {
+
+    createPeerConnection(sender);
+
+    if (!peerConnection) return;
+
+    await peerConnection.setRemoteDescription(offer);
+
+    const answer = await peerConnection.createAnswer();
+
+    await peerConnection.setLocalDescription(answer);
+
+    sendAnswer(sender, answer);
+
+}
+
+// ======================================
+// Receive Answer
+// ======================================
+
+async function receiveAnswer(sender, answer) {
+
+    if (!peerConnection) return;
+
+    await peerConnection.setRemoteDescription(answer);
+
+}
+
+// ======================================
+// Receive ICE Candidate
+// ======================================
+
+async function receiveCandidate(sender, candidate) {
+
+    if (!peerConnection) return;
+
+    try {
+
+        await peerConnection.addIceCandidate(candidate);
+
+    } catch (error) {
+
+        console.error("ICE Error:", error);
+
+    }
+
+}

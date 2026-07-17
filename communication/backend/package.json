@@ -1,19 +1,26 @@
 {
-  "name": "backend",
-  "version": "1.0.0",
-  "description": "",
+  "name": "trustcall-signaling-server",
+  "version": "2.0.0",
+  "description": "TRUSTCall AI WebRTC Signaling Server",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "nodemon server.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
+  "keywords": [
+    "trustcall",
+    "webrtc",
+    "socketio",
+    "signaling"
+  ],
+  "author": "Goutham S L",
+  "license": "MIT",
   "dependencies": {
-    "cors": "^2.8.6",
-    "express": "^5.2.1",
-    "socket.io": "^4.8.3"
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
   }
 }

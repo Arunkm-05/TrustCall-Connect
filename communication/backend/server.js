@@ -3,43 +3,29 @@ const http = require("http");
 const { Server } = require("socket.io");
 const cors = require("cors");
 
-const setupSignaling =
-require("./socket/signaling");
+const initializeSignaling = require("./socket/signaling");
 
 const app = express();
 
 app.use(cors());
 
+app.get("/", (req, res) => {
+    res.send("TRUSTCall Signaling Server Running");
+});
+
 const server = http.createServer(app);
 
 const io = new Server(server, {
     cors: {
-        origin: "*"
+        origin: "*",
+        methods: ["GET", "POST"]
     }
 });
 
-io.on("connection", (socket) => {
+initializeSignaling(io);
 
-    console.log(
-        "User Connected:",
-        socket.id
-    );
+const PORT = 5000;
 
-    setupSignaling(
-        io,
-        socket
-    );
-
-});
-
-app.get("/", (req,res)=>{
-    res.send("TRUSTCall Backend Running");
-});
-
-server.listen(5000, () => {
-
-    console.log(
-        "Server running on port 5000"
-    );
-
+server.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
 });

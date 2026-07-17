@@ -1,18 +1,53 @@
-const createBtn = document.getElementById("createMeetingBtn");
+// ======================================
+// TRUSTCall AI - Room Controller
+// ======================================
 
-if(createBtn){
+// Read URL Parameters
+const params = new URLSearchParams(window.location.search);
 
-    createBtn.addEventListener("click",()=>{
+const ROOM_ID = params.get("room");
+const USER_NAME = params.get("name") || "Guest";
 
-        const roomId = "TC-" + Math.random().toString(36).substring(2,8).toUpperCase();
+// UI Elements
+const roomDisplay = document.getElementById("roomDisplay");
+const localName = document.getElementById("localName");
+const remoteName = document.getElementById("remoteName");
 
-        document.getElementById("meetingLink").innerHTML =
-        `
-        <p style="margin-top:20px;">
-            Meeting ID:
-            <strong>${roomId}</strong>
-        </p>
-        `;
-    });
-
+// Display Room Information
+if (roomDisplay) {
+    roomDisplay.textContent = `Room : ${ROOM_ID}`;
 }
+
+if (localName) {
+    localName.textContent = USER_NAME;
+}
+
+if (remoteName) {
+    remoteName.textContent = "Waiting for participant...";
+}
+
+// ======================================
+// Initialize Meeting
+// ======================================
+
+(async function () {
+
+    try {
+
+        // Start Camera & Microphone
+        await initializeMedia();
+
+        console.log("✅ Media initialized");
+
+        // Join Meeting
+        joinRoom(ROOM_ID);
+
+        console.log("✅ Joined Room:", ROOM_ID);
+
+    } catch (error) {
+
+        console.error("Initialization Error:", error);
+
+    }
+
+})();

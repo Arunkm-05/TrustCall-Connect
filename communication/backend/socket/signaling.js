@@ -1,63 +1,80 @@
-module.exports = (io, socket) => {
+const rooms = {};
 
-    socket.on("join-room", (roomId) => {
+function initializeSignaling(io) {
 
-        socket.join(roomId);
+    io.on("connection", (socket) => {
 
-        console.log(
-            `${socket.id} joined ${roomId}`
-        );
+        console.log("User Connected:", socket.id);
 
-        socket.to(roomId).emit(
-            "user-joined",
-            socket.id
-        );
+        socket.on("join-room", ({ roomId }) => {
 
-    });
+            socket.join(roomId);
 
-    socket.on("offer", (data) => {
-
-        socket.to(data.roomId).emit(
-            "offer",
-            {
-                offer: data.offer,
-                sender: socket.id
+            if (!rooms[roomId]) {
+                rooms[roomId] = [];
             }
-        );
 
-    });
+            rooms[roomId].push(socket.id);
 
-    socket.on("answer", (data) => {
+            console.log(`Room ${roomId}:`, rooms[roomId]);
 
-        socket.to(data.roomId).emit(
-            "answer",
-            {
-                answer: data.answer,
-                sender: socket.id
+            socket.emit(
+                "existing-users",
+                rooms[roomId].filter(id => id !== socket.id)
+            );
+
+            socket.to(roomId).emit("user-joined", socket.id);
+
+        });
+
+        socket.on("offer", ({ target, offer }) => {
+
+            io.to(target).emit("offer", {
+                sender: socket.id,
+                offer
+            });
+
+        });
+
+        socket.on("answer", ({ target, answer }) => {
+
+            io.to(target).emit("answer", {
+                sender: socket.id,
+                answer
+            });
+
+        });
+
+        socket.on("ice-candidate", ({ target, candidate }) => {
+
+            io.to(target).emit("ice-candidate", {
+                sender: socket.id,
+                candidate
+            });
+
+        });
+
+        socket.on("disconnect", () => {
+
+            console.log("Disconnected:", socket.id);
+
+            for (const room in rooms) {
+
+                rooms[room] = rooms[room].filter(
+                    id => id !== socket.id
+                );
+
+                socket.to(room).emit("user-left", socket.id);
+
+                if (rooms[room].length === 0) {
+                    delete rooms[room];
+                }
             }
-        );
+
+        });
 
     });
 
-    socket.on("ice-candidate", (data) => {
+}
 
-        socket.to(data.roomId).emit(
-            "ice-candidate",
-            {
-                candidate: data.candidate,
-                sender: socket.id
-            }
-        );
-
-    });
-
-    socket.on("disconnect", () => {
-
-        console.log(
-            "User Disconnected:",
-            socket.id
-        );
-
-    });
-
-};
+module.exports = initializeSignaling;

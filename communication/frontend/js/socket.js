@@ -1,98 +1,147 @@
+// ==============================
+// TRUSTCall AI - Socket Manager
+// ==============================
+
 const socket = io("http://localhost:5000");
+
+let socketConnected = false;
+
+// ------------------------------
+// Connection Events
+// ------------------------------
 
 socket.on("connect", () => {
 
-    console.log(
-        "Connected:",
-        socket.id
-    );
+    socketConnected = true;
 
-    socket.emit(
-        "join-room",
-        ROOM_ID
-    );
+    console.log("✅ Connected to Signaling Server");
+
+    updateConnectionStatus("Connected");
+
+});
+
+socket.on("disconnect", () => {
+
+    socketConnected = false;
+
+    console.log("❌ Disconnected");
+
+    updateConnectionStatus("Disconnected");
+
+});
+
+// ------------------------------
+// Room Events
+// ------------------------------
+
+socket.on("existing-users", async (users) => {
+
+    console.log("Existing users:", users);
+
+    for (const userId of users) {
+
+        await createOffer(userId);
+
+    }
 
 });
 
 socket.on("user-joined", async (userId) => {
 
-    console.log(
-        "New User Joined:",
-        userId
-    );
+    console.log("User joined:", userId);
 
-    await createPeerConnection();
+});
 
-    const offer =
-    await peerConnection.createOffer();
+// ------------------------------
+// Offer
+// ------------------------------
 
-    await peerConnection
-    .setLocalDescription(
+socket.on("offer", async ({ sender, offer }) => {
+
+    console.log("Received Offer");
+
+    await receiveOffer(sender, offer);
+
+});
+
+// ------------------------------
+// Answer
+// ------------------------------
+
+socket.on("answer", async ({ sender, answer }) => {
+
+    console.log("Received Answer");
+
+    await receiveAnswer(sender, answer);
+
+});
+
+// ------------------------------
+// ICE Candidate
+// ------------------------------
+
+socket.on("ice-candidate", async ({ sender, candidate }) => {
+
+    console.log("Received ICE Candidate");
+
+    await receiveCandidate(sender, candidate);
+
+});
+
+// ------------------------------
+// User Left
+// ------------------------------
+
+socket.on("user-left", (userId) => {
+
+    console.log("User Left:", userId);
+
+});
+
+
+// ==============================
+// Emit Functions
+// ==============================
+
+function joinRoom(roomId) {
+
+    socket.emit("join-room", {
+
+        roomId
+
+    });
+
+}
+
+function sendOffer(target, offer) {
+
+    socket.emit("offer", {
+
+        target,
         offer
-    );
 
-    socket.emit(
-        "offer",
-        {
-            roomId: ROOM_ID,
-            offer
-        }
-    );
+    });
 
-});
+}
 
-socket.on("offer", async (data) => {
+function sendAnswer(target, answer) {
 
-    console.log(
-        "Offer Received"
-    );
+    socket.emit("answer", {
 
-    if (!peerConnection) {
-
-        await createPeerConnection();
-
-    }
-
-    await peerConnection
-    .setRemoteDescription(
-        new RTCSessionDescription(
-            data.offer
-        )
-    );
-
-    const answer =
-    await peerConnection.createAnswer();
-
-    await peerConnection
-    .setLocalDescription(
+        target,
         answer
-    );
 
-    socket.emit(
-        "answer",
-        {
-            roomId: ROOM_ID,
-            answer
-        }
-    );
+    });
 
-});
+}
 
-socket.on("answer", async (data) => {
+function sendCandidate(target, candidate) {
 
-    console.log(
-        "Answer Received"
-    );
+    socket.emit("ice-candidate", {
 
-    await peerConnection
-    .setRemoteDescription(
-        new RTCSessionDescription(
-            data.answer
-        )
-    );
+        target,
+        candidate
 
-    console.log(
-        "Remote Description Applied"
-    );
+    });
 
-});
+}
