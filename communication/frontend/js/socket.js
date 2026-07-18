@@ -38,6 +38,7 @@ socket.on("existing-users", async (users) => {
 
     console.log("Existing users:", users);
 
+    // The joining user creates the offer
     for (const userId of users) {
 
         await createOffer(userId);
@@ -46,13 +47,11 @@ socket.on("existing-users", async (users) => {
 
 });
 
-socket.on("user-joined", async (userId) => {
+// DO NOT create an offer here.
+// This event is only to notify that someone joined.
+socket.on("user-joined", (userId) => {
 
     console.log("User joined:", userId);
-
-    if (!peerConnection) {
-        await createOffer(userId);
-    }
 
 });
 
@@ -62,7 +61,7 @@ socket.on("user-joined", async (userId) => {
 
 socket.on("offer", async ({ sender, offer }) => {
 
-    console.log("Received Offer");
+    console.log("📥 Received Offer");
 
     await receiveOffer(sender, offer);
 
@@ -74,7 +73,7 @@ socket.on("offer", async ({ sender, offer }) => {
 
 socket.on("answer", async ({ sender, answer }) => {
 
-    console.log("Received Answer");
+    console.log("📥 Received Answer");
 
     await receiveAnswer(sender, answer);
 
@@ -86,7 +85,7 @@ socket.on("answer", async ({ sender, answer }) => {
 
 socket.on("ice-candidate", async ({ sender, candidate }) => {
 
-    console.log("Received ICE Candidate");
+    console.log("📥 Received ICE Candidate");
 
     await receiveCandidate(sender, candidate);
 
@@ -98,10 +97,30 @@ socket.on("ice-candidate", async ({ sender, candidate }) => {
 
 socket.on("user-left", (userId) => {
 
-    console.log("User Left:", userId);
+    console.log("👋 User Left:", userId);
+
+    if (peerConnection) {
+
+        peerConnection.close();
+        peerConnection = null;
+
+    }
+
+    if (remoteVideo) {
+
+        remoteVideo.srcObject = null;
+
+    }
+
+    if (typeof remoteName !== "undefined" && remoteName) {
+
+        remoteName.textContent = "Waiting for participant...";
+
+    }
+
+    updateConnectionStatus("Waiting");
 
 });
-
 
 // ==============================
 // Emit Functions

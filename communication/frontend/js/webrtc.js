@@ -221,11 +221,21 @@ async function createOffer(targetId) {
 
 async function receiveOffer(sender, offer) {
 
+    console.log("📥 Received Offer");
+
+    // If an old connection exists, close it first
+    if (peerConnection) {
+
+        console.log("♻️ Closing existing PeerConnection");
+
+        peerConnection.close();
+        peerConnection = null;
+
+    }
+
     createPeerConnection(sender);
 
     if (!peerConnection) return;
-
-    console.log("📥 Received Offer");
 
     await peerConnection.setRemoteDescription(
         new RTCSessionDescription(offer)
@@ -246,6 +256,18 @@ async function receiveOffer(sender, offer) {
 async function receiveAnswer(sender, answer) {
 
     if (!peerConnection) return;
+
+    // Ignore duplicate answers
+    if (peerConnection.signalingState !== "have-local-offer") {
+
+        console.warn(
+            "Ignoring duplicate answer. Current state:",
+            peerConnection.signalingState
+        );
+
+        return;
+
+    }
 
     console.log("📥 Received Answer");
 
