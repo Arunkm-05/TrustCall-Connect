@@ -9,9 +9,6 @@ const remoteVideo = document.getElementById("remoteVideo");
 // Local Media Stream
 let localStream = null;
 
-// Remote Media Stream
-let remoteStream = null;
-
 // Peer Connection
 let peerConnection = null;
 
@@ -40,9 +37,7 @@ async function initializeMedia() {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
 
         alert("getUserMedia is not supported on this page.");
-
         console.error("navigator.mediaDevices is undefined");
-
         return false;
 
     }
@@ -64,9 +59,7 @@ async function initializeMedia() {
 
         console.error("Media Error:", error);
 
-        alert(
-            `${error.name}\n\n${error.message}`
-        );
+        alert(`${error.name}\n\n${error.message}`);
 
         return false;
 
@@ -83,6 +76,14 @@ function createPeerConnection(targetId) {
     if (!localStream) {
 
         console.error("❌ Local stream is NULL");
+        return;
+
+    }
+
+    // Prevent creating multiple peer connections
+    if (peerConnection) {
+
+        console.log("⚠️ PeerConnection already exists");
 
         return;
 
@@ -92,33 +93,58 @@ function createPeerConnection(targetId) {
 
     peerConnection = new RTCPeerConnection(configuration);
 
+    console.log("✅ PeerConnection Created");
+
+    // ------------------------------
     // Add Local Tracks
+    // ------------------------------
+
     localStream.getTracks().forEach(track => {
+
+        console.log("➕ Adding Local Track:", track.kind);
 
         peerConnection.addTrack(track, localStream);
 
     });
 
-    // Remote Stream
-    remoteStream = new MediaStream();
+    // ------------------------------
+    // Receive Remote Stream
+    // ------------------------------
 
-    remoteVideo.srcObject = remoteStream;
-
-    // Receive Remote Tracks
     peerConnection.ontrack = (event) => {
 
-        event.streams[0].getTracks().forEach(track => {
+        console.log("🔥 ONTRACK FIRED");
+        console.log(event);
 
-            remoteStream.addTrack(track);
+        if (event.streams && event.streams[0]) {
 
-        });
+            console.log("✅ Remote stream received");
+
+            remoteVideo.srcObject = event.streams[0];
+
+            remoteVideo.play().catch(console.error);
+
+            if (typeof remoteName !== "undefined" && remoteName) {
+                remoteName.textContent = "Participant Connected";
+            }
+
+        } else {
+
+            console.warn("⚠️ No remote stream found");
+
+        }
 
     };
 
+    // ------------------------------
     // ICE Candidates
+    // ------------------------------
+
     peerConnection.onicecandidate = (event) => {
 
         if (event.candidate) {
+
+            console.log("📡 Sending ICE Candidate");
 
             sendCandidate(remotePeerId, event.candidate);
 
@@ -126,7 +152,36 @@ function createPeerConnection(targetId) {
 
     };
 
+    // ------------------------------
+    // ICE Connection State
+    // ------------------------------
+
+    peerConnection.oniceconnectionstatechange = () => {
+
+        console.log(
+            "ICE State:",
+            peerConnection.iceConnectionState
+        );
+
+    };
+
+    // ------------------------------
+    // Signaling State
+    // ------------------------------
+
+    peerConnection.onsignalingstatechange = () => {
+
+        console.log(
+            "Signaling State:",
+            peerConnection.signalingState
+        );
+
+    };
+
+    // ------------------------------
     // Connection State
+    // ------------------------------
+
     peerConnection.onconnectionstatechange = () => {
 
         console.log(
@@ -134,9 +189,7 @@ function createPeerConnection(targetId) {
             peerConnection.connectionState
         );
 
-        updateConnectionStatus(
-            peerConnection.connectionState
-        );
+        updateConnectionStatus(peerConnection.connectionState);
 
     };
 
@@ -151,6 +204,8 @@ async function createOffer(targetId) {
     createPeerConnection(targetId);
 
     if (!peerConnection) return;
+
+    console.log("📤 Creating Offer");
 
     const offer = await peerConnection.createOffer();
 
@@ -170,7 +225,11 @@ async function receiveOffer(sender, offer) {
 
     if (!peerConnection) return;
 
-    await peerConnection.setRemoteDescription(offer);
+    console.log("📥 Received Offer");
+
+    await peerConnection.setRemoteDescription(
+        new RTCSessionDescription(offer)
+    );
 
     const answer = await peerConnection.createAnswer();
 
@@ -188,7 +247,11 @@ async function receiveAnswer(sender, answer) {
 
     if (!peerConnection) return;
 
-    await peerConnection.setRemoteDescription(answer);
+    console.log("📥 Received Answer");
+
+    await peerConnection.setRemoteDescription(
+        new RTCSessionDescription(answer)
+    );
 
 }
 
@@ -202,7 +265,11 @@ async function receiveCandidate(sender, candidate) {
 
     try {
 
-        await peerConnection.addIceCandidate(candidate);
+        console.log("📥 Adding ICE Candidate");
+
+        await peerConnection.addIceCandidate(
+            new RTCIceCandidate(candidate)
+        );
 
     } catch (error) {
 

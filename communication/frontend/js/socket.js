@@ -50,6 +50,10 @@ socket.on("user-joined", async (userId) => {
 
     console.log("User joined:", userId);
 
+    if (!peerConnection) {
+        await createOffer(userId);
+    }
+
 });
 
 // ------------------------------
