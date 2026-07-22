@@ -28,11 +28,8 @@ body{
 body{
 
     font-family:'Inter',sans-serif;
-
     background:#0B1120;
-
     color:#FFFFFF;
-
     overflow-x:hidden;
 
 }
@@ -42,7 +39,6 @@ body{
 a{
 
     color:inherit;
-
     text-decoration:none;
 
 }
@@ -58,7 +54,6 @@ a{
 ::-webkit-scrollbar-thumb{
 
     background:#334155;
-
     border-radius:20px;
 
 }
@@ -75,25 +70,15 @@ input,
 textarea{
 
     width:100%;
-
     padding:15px 18px;
-
     margin-top:8px;
-
     margin-bottom:20px;
-
     border-radius:12px;
-
     border:1px solid #263449;
-
     background:#131C2E;
-
     color:white;
-
     outline:none;
-
     font-size:15px;
-
     transition:.25s;
 
 }
@@ -109,7 +94,6 @@ input:focus,
 textarea:focus{
 
     border-color:#2563EB;
-
     box-shadow:0 0 0 3px rgba(37,99,235,.15);
 
 }
@@ -125,11 +109,8 @@ textarea{
 label{
 
     display:block;
-
     font-size:14px;
-
     font-weight:500;
-
     color:#B8C7DE;
 
 }
@@ -139,13 +120,9 @@ label{
 button{
 
     border:none;
-
     cursor:pointer;
-
     transition:.25s;
-
     font-size:15px;
-
     font-weight:600;
 
 }
@@ -155,13 +132,9 @@ button{
 .primary-btn{
 
     width:100%;
-
     padding:15px;
-
     border-radius:12px;
-
     background:#2563EB;
-
     color:white;
 
 }
@@ -169,7 +142,6 @@ button{
 .primary-btn:hover{
 
     background:#1D4ED8;
-
     transform:translateY(-2px);
 
 }
@@ -179,13 +151,9 @@ button{
 .secondary-btn{
 
     padding:14px 22px;
-
     border-radius:12px;
-
     background:#182335;
-
     color:white;
-
     border:1px solid #334155;
 
 }
@@ -193,7 +161,6 @@ button{
 .secondary-btn:hover{
 
     background:#22304B;
-
     transform:translateY(-2px);
 
 }
@@ -217,19 +184,12 @@ button{
 .topbar{
 
     width:100%;
-
     height:72px;
-
     display:flex;
-
     align-items:center;
-
     justify-content:space-between;
-
     padding:0 45px;
-
     background:#111827;
-
     border-bottom:1px solid #1E293B;
 
 }
@@ -239,13 +199,9 @@ button{
 .logo{
 
     font-size:28px;
-
     font-weight:700;
-
     letter-spacing:.5px;
-
     color:white;
-
     user-select:none;
 
 }
@@ -261,13 +217,9 @@ button{
 .page-center{
 
     min-height:calc(100vh - 72px);
-
     display:flex;
-
     justify-content:center;
-
     align-items:center;
-
     padding:40px;
 
 }
@@ -277,19 +229,12 @@ button{
 .card{
 
     width:100%;
-
     max-width:560px;
-
     background:#111827;
-
     border:1px solid #1F2937;
-
     border-radius:18px;
-
     padding:42px;
-
     box-shadow:0 12px 35px rgba(0,0,0,.35);
-
     transition:.25s;
 
 }
@@ -305,7 +250,6 @@ button{
 .card h1{
 
     font-size:30px;
-
     margin-bottom:12px;
 
 }
@@ -315,9 +259,7 @@ button{
 .subtitle{
 
     color:#94A3B8;
-
     line-height:1.7;
-
     margin-bottom:35px;
 
 }
@@ -327,9 +269,7 @@ button{
 .button-row{
 
     display:flex;
-
     gap:15px;
-
     margin-top:20px;
 
 }
@@ -339,9 +279,7 @@ button{
 .device-row{
 
     display:flex;
-
     gap:15px;
-
     margin-bottom:25px;
 
 }
@@ -351,9 +289,7 @@ button{
 .meeting-section{
 
     margin-top:35px;
-
     padding-top:28px;
-
     border-top:1px solid #243045;
 
 }
@@ -363,9 +299,7 @@ button{
 #meetingCode{
 
     font-size:18px;
-
     letter-spacing:2px;
-
     font-weight:700;
 
 }
@@ -392,28 +326,26 @@ textarea,
 ::selection{
 
     background:#2563EB;
-
     color:white;
 
 }
 
+
 /* ==========================================================
    TRUSTCall Professional Theme
    Part 2 - Meeting Room
-========================================================== */
+==========================================================*/
 
 
-/* ===========================
-   Meeting Top Bar
-=========================== */
+/* Top Bar */
 
 .meeting-topbar{
 
-    height:70px;
+    height:72px;
 
     background:#111827;
 
-    border-bottom:1px solid #243045;
+    border-bottom:1px solid #263449;
 
     display:flex;
 
@@ -425,11 +357,10 @@ textarea,
 
 }
 
+
 .meeting-info{
 
     display:flex;
-
-    align-items:center;
 
     gap:25px;
 
@@ -438,6 +369,7 @@ textarea,
     font-size:15px;
 
 }
+
 
 #connectionStatus{
 
@@ -449,15 +381,13 @@ textarea,
 
 
 
-/* ===========================
-   Meeting Layout
-=========================== */
+/* Main Layout */
 
 .meeting-layout{
 
     width:100%;
 
-    height:calc(100vh - 150px);
+    height:calc(100vh - 152px);
 
     display:flex;
 
@@ -465,11 +395,11 @@ textarea,
 
     align-items:center;
 
+    gap:28px;
+
+    padding:25px;
+
     position:relative;
-
-    padding-left:30px;
-
-    padding-right:30px;
 
 }
 
@@ -477,27 +407,28 @@ textarea,
 
 /* ===========================
    Remote Video
-=========================== */
+===========================*/
 
 .remote-section{
 
     width:65%;
 
-    height:72vh;
+    height:74vh;
 
     position:relative;
 
-    overflow:hidden;
+    border-radius:28px;
 
-    border-radius:18px;
+    overflow:hidden;
 
     background:#000;
 
-    border:2px solid #1E293B;
+    border:1px solid #233044;
 
-    box-shadow:0 12px 30px rgba(0,0,0,.45);
+    box-shadow:0 18px 45px rgba(0,0,0,.45);
 
 }
+
 
 .remote-section video{
 
@@ -507,41 +438,60 @@ textarea,
 
     object-fit:cover;
 
-    background:#000;
+    border-radius:28px;
 
 }
 
 
 
-/* ===========================
-   Local Camera
-=========================== */
+/* Empty Right Area */
+
+.meeting-layout::after{
+
+    content:"";
+
+    width:35%;
+
+    height:74vh;
+
+    border-radius:28px;
+
+    background:#111827;
+
+    border:1px solid #1E293B;
+
+}
+
+
+
+/* Local Camera */
 
 .local-section{
 
-    width:180px;
-
-    height:130px;
-
     position:absolute;
 
-    right:25px;
+    width:220px;
 
-    bottom:25px;
+    height:155px;
 
-    border-radius:12px;
+    right:calc(35% + 45px);
+
+    bottom:40px;
 
     overflow:hidden;
 
-    border:2px solid #2563EB;
+    border-radius:22px;
 
     background:#000;
 
+    border:3px solid #2563EB;
+
+    box-shadow:0 18px 35px rgba(0,0,0,.45);
+
     z-index:100;
 
-    box-shadow:0 10px 25px rgba(0,0,0,.45);
-
 }
+
 
 .local-section video{
 
@@ -555,9 +505,7 @@ textarea,
 
 
 
-/* ===========================
-   Participant Name
-=========================== */
+/* Participant Names */
 
 .participant-name{
 
@@ -567,13 +515,13 @@ textarea,
 
     left:18px;
 
-    background:rgba(0,0,0,.65);
+    background:rgba(0,0,0,.55);
 
     color:#FFF;
 
-    padding:8px 14px;
+    padding:8px 16px;
 
-    border-radius:8px;
+    border-radius:12px;
 
     font-size:14px;
 
@@ -583,16 +531,21 @@ textarea,
 
 }
 
+
 .local-section .participant-name{
 
-    left:10px;
-
     top:10px;
+
+    left:10px;
 
     font-size:12px;
 
 }
 
+/* ==========================================================
+   PART 2B
+   Controls + Buttons + Effects
+==========================================================*/
 
 
 /* ===========================
@@ -603,20 +556,21 @@ textarea,
 
     height:80px;
 
+    background:#111827;
+
+    border-top:1px solid #263449;
+
     display:flex;
 
     justify-content:center;
 
     align-items:center;
 
-    gap:25px;
+    gap:28px;
 
-    background:#111827;
-
-    border-top:1px solid #243045;
+    backdrop-filter:blur(12px);
 
 }
-
 
 
 /* ===========================
@@ -625,29 +579,43 @@ textarea,
 
 .circle-btn{
 
-    width:60px;
+    width:64px;
 
-    height:60px;
-
-    border-radius:50%;
+    height:64px;
 
     border:none;
 
+    border-radius:50%;
+
     background:#1E293B;
 
-    color:white;
+    color:#FFF;
 
     font-size:24px;
 
-    transition:.25s;
+    cursor:pointer;
+
+    transition:all .25s ease;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.35);
 
 }
 
+
 .circle-btn:hover{
 
-    background:#334155;
+    background:#2563EB;
 
-    transform:translateY(-2px);
+    transform:translateY(-3px);
+
+    box-shadow:0 15px 30px rgba(37,99,235,.35);
+
+}
+
+
+.circle-btn:active{
+
+    transform:scale(.95);
 
 }
 
@@ -659,29 +627,41 @@ textarea,
 
 .leave-btn{
 
-    width:65px;
+    width:68px;
 
-    height:65px;
-
-    border-radius:50%;
+    height:68px;
 
     border:none;
 
+    border-radius:50%;
+
     background:#DC2626;
 
-    color:white;
+    color:#FFF;
 
-    font-size:24px;
+    font-size:26px;
 
-    transition:.25s;
+    cursor:pointer;
+
+    transition:all .25s ease;
+
+    box-shadow:0 10px 25px rgba(220,38,38,.35);
 
 }
+
 
 .leave-btn:hover{
 
     background:#B91C1C;
 
-    transform:translateY(-2px);
+    transform:translateY(-3px);
+
+}
+
+
+.leave-btn:active{
+
+    transform:scale(.95);
 
 }
 
@@ -693,14 +673,41 @@ textarea,
 
 video{
 
+    display:block;
+
+    width:100%;
+
+    height:100%;
+
     background:#000;
+
+    object-fit:cover;
 
 }
 
 
 
 /* ===========================
-   Connection Status Animation
+   Name Animation
+=========================== */
+
+.participant-name{
+
+    transition:.25s;
+
+}
+
+
+.participant-name:hover{
+
+    background:rgba(37,99,235,.8);
+
+}
+
+
+
+/* ===========================
+   Connection Status
 =========================== */
 
 #connectionStatus{
@@ -708,6 +715,7 @@ video{
     animation:pulse 2s infinite;
 
 }
+
 
 @keyframes pulse{
 
@@ -719,7 +727,7 @@ video{
 
     50%{
 
-        opacity:.4;
+        opacity:.45;
 
     }
 
@@ -731,16 +739,98 @@ video{
 
 }
 
+
+
+/* ===========================
+   Smooth Animation
+=========================== */
+
+.remote-section{
+
+    animation:fadeIn .5s ease;
+
+}
+
+
+.local-section{
+
+    animation:slideUp .45s ease;
+
+}
+
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.98);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+
+@keyframes slideUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+/* ===========================
+   Hover Glow
+=========================== */
+
+.remote-section:hover{
+
+    border-color:#2563EB;
+
+    box-shadow:0 22px 45px rgba(37,99,235,.20);
+
+}
+
+
+.local-section:hover{
+
+    transform:scale(1.02);
+
+}
+
 /* ==========================================================
    TRUSTCall AI
    PART 3
-   Responsive + Animations + Finishing
+   Responsive + Animations
 ==========================================================*/
 
 
 /* ===========================
-   Animations
-===========================*/
+   Fade Animations
+=========================== */
 
 @keyframes fadeIn{
 
@@ -778,9 +868,10 @@ video{
 
 }
 
+
 .remote-section{
 
-    animation:fadeIn .5s ease;
+    animation:fadeIn .45s ease;
 
 }
 
@@ -790,232 +881,150 @@ video{
 
 }
 
-.ai-card{
-
-    animation:slideUp .55s ease;
-
-}
 
 
 /* ===========================
-   Card Hover
-===========================*/
+   Hover Effects
+=========================== */
 
-.ai-card{
-
-    transition:.25s;
-
-}
-
-.ai-card:hover{
-
-    transform:translateY(-4px);
-
-    border-color:#2563EB;
-
-}
-
-
-/* ===========================
-   Trust Score
-===========================*/
-
-.trust-score{
+.remote-section{
 
     transition:.3s;
 
 }
 
-.trust-score:hover{
+.remote-section:hover{
 
-    transform:scale(1.05);
+    transform:translateY(-2px);
+
+}
+
+.local-section{
+
+    transition:.3s;
+
+}
+
+.local-section:hover{
+
+    transform:scale(1.03);
 
 }
 
 
+
 /* ===========================
    Buttons
-===========================*/
+=========================== */
 
 .circle-btn,
 .leave-btn{
 
-    box-shadow:0 8px 20px rgba(0,0,0,.30);
+    transition:.25s;
 
 }
 
 .circle-btn:hover{
 
-    box-shadow:0 10px 25px rgba(37,99,235,.35);
+    transform:translateY(-2px);
 
 }
 
 .leave-btn:hover{
 
-    box-shadow:0 10px 25px rgba(220,38,38,.35);
+    transform:translateY(-2px);
 
 }
 
-
-/* ===========================
-   AI Log Scroll
-===========================*/
-
-.log-box::-webkit-scrollbar{
-
-    width:6px;
-
-}
-
-.log-box::-webkit-scrollbar-thumb{
-
-    background:#334155;
-
-    border-radius:20px;
-
-}
 
 
 /* ===========================
    Laptop
-===========================*/
+=========================== */
 
-@media (max-width:1400px){
+@media(max-width:1400px){
 
 .remote-section{
 
-    width:62%;
+    width:68%;
 
-}
-
-.ai-panel{
-
-    width:38%;
+    height:68vh;
 
 }
 
 .local-section{
 
-    width:175px;
+    width:200px;
 
-    height:125px;
+    height:145px;
+
+}
 
 }
 
-}
 
 
 /* ===========================
    Tablet
-===========================*/
+=========================== */
 
-@media (max-width:1024px){
+@media(max-width:1024px){
 
 .meeting-layout{
 
-    flex-direction:column;
-
-    height:auto;
-
-}
-
-.remote-section{
-
-    width:100%;
-
-    height:60vh;
-
-}
-
-.ai-panel{
-
-    width:100%;
-
-    display:grid;
-
-    grid-template-columns:repeat(2,1fr);
-
-    gap:18px;
-
-}
-
-.ai-card.large{
-
-    grid-column:1/3;
-
-}
-
-.local-section{
-
-    width:170px;
-
-    height:120px;
-
-}
-
-}
-
-
-/* ===========================
-   Mobile
-===========================*/
-
-@media (max-width:768px){
-
-.topbar,
-.meeting-topbar{
-
-    flex-direction:column;
-
-    height:auto;
-
-    padding:15px;
-
-    gap:12px;
-
-}
-
-.logo{
-
-    font-size:24px;
-
-}
-
-.page-center{
+    display:block;
 
     padding:20px;
 
 }
 
-.card{
+.remote-section{
 
-    padding:28px;
+    width:100%;
 
-}
-
-.card h1{
-
-    font-size:24px;
+    height:58vh;
 
 }
 
-.subtitle{
+.local-section{
 
-    font-size:14px;
+    width:180px;
+
+    height:130px;
+
+    right:35px;
+
+    bottom:110px;
 
 }
 
-.button-row,
-.device-row{
+.meeting-controls{
+
+    gap:20px;
+
+}
+
+}
+
+
+
+/* ===========================
+   Mobile
+=========================== */
+
+@media(max-width:768px){
+
+.meeting-topbar{
 
     flex-direction:column;
 
-}
+    justify-content:center;
 
-.button-row button,
-.device-row button{
+    gap:10px;
 
-    width:100%;
+    height:auto;
+
+    padding:15px;
 
 }
 
@@ -1027,27 +1036,31 @@ video{
 
 .remote-section{
 
-    height:42vh;
+    width:100%;
+
+    height:45vh;
+
+    border-radius:22px;
+
+}
+
+.remote-section video{
+
+    border-radius:22px;
 
 }
 
 .local-section{
 
-    width:140px;
+    width:135px;
 
-    height:100px;
+    height:95px;
 
-    right:12px;
+    right:20px;
 
-    bottom:12px;
+    bottom:95px;
 
-}
-
-.ai-panel{
-
-    display:flex;
-
-    flex-direction:column;
+    border-radius:18px;
 
 }
 
@@ -1059,9 +1072,9 @@ video{
 
 .circle-btn{
 
-    width:55px;
+    width:56px;
 
-    height:55px;
+    height:56px;
 
     font-size:20px;
 
@@ -1080,23 +1093,24 @@ video{
 }
 
 
-/* ===========================
-   Small Mobile
-===========================*/
 
-@media (max-width:480px){
+/* ===========================
+   Small Phones
+=========================== */
+
+@media(max-width:480px){
 
 .remote-section{
 
-    height:36vh;
+    height:38vh;
 
 }
 
 .local-section{
 
-    width:120px;
+    width:110px;
 
-    height:85px;
+    height:78px;
 
 }
 
@@ -1106,30 +1120,27 @@ video{
 
 }
 
-.card h1{
+}
 
-    font-size:21px;
+
+
+/* ===========================
+   Selection
+=========================== */
+
+::selection{
+
+    background:#2563EB;
+
+    color:#FFF;
 
 }
 
-.trust-score{
-
-    font-size:32px;
-
-}
-
-.ai-card{
-
-    padding:15px;
-
-}
-
-}
 
 
 /* ===========================
    Video
-===========================*/
+=========================== */
 
 video{
 
@@ -1138,49 +1149,3 @@ video{
     -webkit-user-drag:none;
 
 }
-
-
-/* ===========================
-   Selection
-===========================*/
-
-::selection{
-
-    background:#2563EB;
-
-    color:white;
-
-}
-
-
-/* ===========================
-   Smooth Transitions
-===========================*/
-
-button,
-input,
-textarea,
-.card,
-.remote-section,
-.local-section,
-.ai-card{
-
-    transition:all .25s ease;
-
-}
-
-
-/* ===========================
-   Footer Blur
-===========================*/
-
-.meeting-controls{
-
-    backdrop-filter:blur(10px);
-
-}
-
-
-/* ===========================
-   End
-===========================*/
